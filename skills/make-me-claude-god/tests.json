@@ -1,10 +1,10 @@
 {
-  "skill": "setup-my-claude-code",
+  "skill": "make-me-claude-god",
   "model": "claude-haiku-4-5-20251001",
   "tests": [
     {
       "name": "activation starts with discovery",
-      "prompt": "/setup-my-claude-code",
+      "prompt": "/make-me-claude-god",
       "assert": [
         {
           "type": "pattern",
@@ -75,7 +75,7 @@
     },
     {
       "name": "audit command checks existing setup",
-      "prompt": "/setup-my-claude-code audit",
+      "prompt": "/make-me-claude-god audit",
       "assert": [
         {
           "type": "pattern",
@@ -86,7 +86,7 @@
     },
     {
       "name": "status command shows summary",
-      "prompt": "/setup-my-claude-code status",
+      "prompt": "/make-me-claude-god status",
       "assert": [
         {
           "type": "pattern",
@@ -97,7 +97,7 @@
     },
     {
       "name": "progressive interview not all questions at once",
-      "prompt": "/setup-my-claude-code — I just started the wizard. Show me the interview.",
+      "prompt": "/make-me-claude-god — I just started the wizard. Show me the interview.",
       "assert": [
         {
           "type": "not-contains",

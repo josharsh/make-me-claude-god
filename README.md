@@ -1,33 +1,31 @@
-# setup-my-claude-code
+# make-me-claude-god
 
-A Claude Code skill that configures your entire Claude Code environment based on who you are and how you work.
+A Claude Code skill that turns you into a Claude Code power user without reading a single guide.
 
 ## Install
 
 ```
-/plugin marketplace add https://github.com/josharsh/setup-my-claude-code
+/plugin marketplace add https://github.com/josharsh/make-me-claude-god
 ```
 
-**Manual:** Copy `skills/setup-my-claude-code/SKILL.md` to `~/.claude/skills/setup-my-claude-code/`.
+**Manual:** Copy `skills/make-me-claude-god/SKILL.md` to `~/.claude/skills/make-me-claude-god/`.
 
 ## Why I Built This
 
-There are 150+ Claude Code skills out there. Awesome lists, marketplaces, blog posts with "Top 10" recommendations. The ecosystem is huge and growing fast.
+There are 150+ Claude Code skills, a dozen awesome lists, marketplace sites with ratings, and blog posts titled "Top 10 Skills You Need." The ecosystem is huge and growing every week.
 
-The problem is nobody tells you which ones are right for *you*.
+I don't want to browse any of that. I don't want to read comparisons. I don't want to figure out which combination of skills, hooks, CLAUDE.md settings, and MCP servers works best for my specific stack and workflow.
 
-A solo developer building a React app doesn't need team sync tools. A Python data scientist doesn't need TypeScript linting skills. And everyone installing 10+ skills is silently burning context tokens on instructions Claude reads every single message — even when those skills aren't relevant to what you're doing right now.
+I just want to type one command and have Claude figure it out for me.
 
-The research backs this up: 3-4 well-chosen skills work great. Past 8, Claude starts getting confused, producing verbose preambles, and surfacing conflicts between skill instructions. Each skill costs 300-1000 tokens of your context window just by existing.
-
-`/setup-my-claude-code` doesn't give you a catalog to browse. It asks about your stack, your team, your pain points, and then sets up only what you need — skills, CLAUDE.md, hooks, settings, the whole thing. Minimum install, maximum impact.
+That's what `/make-me-claude-god` does. It scans your project, asks a few questions about how you work and what frustrates you, then sets up everything — skills, CLAUDE.md, hooks, settings — optimized for your specific situation. Minimum install, maximum impact. Because the research is clear: 3-4 well-chosen skills beat 10 random ones. Past 8, Claude starts getting confused and your context window fills up with instructions nobody's using.
 
 ## How It Works
 
-### The Setup Wizard
+### The Wizard
 
 ```
-You: /setup-my-claude-code
+You: /make-me-claude-god
 
 Claude: Let me scan your environment first...
 
@@ -50,11 +48,11 @@ You: Claude doing more than I asked, and inconsistent patterns.
 Claude: Here's what I'd set up:
 
   Essential:
-  • stay-focused — flags out-of-scope edits (~400 tokens) — directly addresses your #1 pain point
-  • CLAUDE.md with team coding conventions — keeps patterns consistent (~300 tokens)
+  • stay-focused — flags out-of-scope edits (~400 tokens)
+  • CLAUDE.md with team coding conventions (~300 tokens)
 
   Optional:
-  • skillmother validate in CI — catches skill drift on PRs (~0 runtime tokens)
+  • skillmother validate in CI — catches skill drift on PRs
 
   Skipping:
   • unstuck — you didn't mention fix-break loops
@@ -69,46 +67,47 @@ Claude: Here's what I'd set up:
   Want me to proceed?
 ```
 
+3-4 questions. Then you're a Claude god.
+
 ### The Audit
 
+Already set up? Run an audit to clean house.
+
 ```
-You: /setup-my-claude-code audit
+You: /make-me-claude-god audit
 
 Claude: Reviewing your setup...
 
   ✓ active-listening — well-formed, relevant, ~350 tokens
   ⚠ prove-it — references vitest.config.ts which doesn't exist anymore
-  ✓ stay-focused — well-formed, relevant, ~400 tokens
-  ✗ old-skill — no frontmatter description, 2000+ lines, ~1200 tokens
+  ✗ old-skill — no frontmatter, 2000+ lines, ~1200 tokens
 
   Recommendations:
   • Update prove-it's file references
-  • Remove old-skill — oversized and malformed, burning 1200 tokens/message
-  • Your CLAUDE.md references src/api/ which was renamed to src/server/
+  • Remove old-skill — burning 1200 tokens/message for nothing
 ```
 
 ### The Status Check
 
 ```
-You: /setup-my-claude-code status
+You: /make-me-claude-god status
 
 Claude Code Setup:
   Skills (3): active-listening, prove-it, stay-focused
   CLAUDE.md: exists (287 tokens)
   Hooks: pre-commit (eslint)
-  MCP Servers: none
 
   Context baseline: ~1,437 tokens
-  Health: Healthy ✓
+  Health: Healthy
 ```
 
 ## What It Sets Up
 
-Not just skills. The full environment:
+Not just skills. The whole thing.
 
 | Layer | Examples |
 |---|---|
-| **Skills** | Best-fit skills from the ecosystem (searches latest, not just a fixed list) |
+| **Skills** | Best-fit from the ecosystem (web-searches for latest, not a hardcoded list) |
 | **CLAUDE.md** | Project conventions, key files, team rules |
 | **Hooks** | Pre-commit formatting, post-tool checks |
 | **Settings** | Permissions, model preferences, tool restrictions |
@@ -116,33 +115,33 @@ Not just skills. The full environment:
 
 ## Design Principles
 
-- **Minimum viable setup.** Never recommends more than 5 skills. Aims for 3-4.
-- **Your pain points, not a checklist.** Recommendations connect directly to what you said wastes your time.
-- **Context-budget aware.** Shows the token cost of every recommendation. Flags when you're getting heavy.
-- **Honest about skipping.** Tells you what it's NOT recommending and why. Not everything is for everyone.
-- **Web-current.** Searches for the latest skills and plugins, not just a hardcoded list.
-- **Progressive interview.** One question at a time. Usually done in 3-4 questions.
+- **Never more than 5 skills.** 3-4 well-chosen beats 10 random.
+- **Your pain points drive everything.** Not a checklist — recommendations connect to what you said wastes your time.
+- **Context-budget aware.** Shows the token cost of every recommendation.
+- **Honest about what it skips.** Tells you what it's NOT recommending and why.
+- **Searches the web for latest.** The ecosystem moves fast. Not a frozen list.
+- **One question at a time.** Done in 3-4 questions, never more than 6.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `/setup-my-claude-code` | Run the full setup wizard |
-| `/setup-my-claude-code audit` | Review existing setup, find waste |
-| `/setup-my-claude-code status` | Show what's installed and context budget |
+| `/make-me-claude-god` | Run the full setup wizard |
+| `/make-me-claude-god audit` | Review existing setup, find waste |
+| `/make-me-claude-god status` | Show what's installed and context budget |
 
 ## Testing
 
 Tested with [skillmother](https://github.com/josharsh/skillmother):
 
 ```bash
-skillmother test skills/setup-my-claude-code/
+skillmother test skills/make-me-claude-god/
 ```
 
 ## Uninstalling
 
 ```bash
-rm -rf ~/.claude/skills/setup-my-claude-code
+rm -rf ~/.claude/skills/make-me-claude-god
 ```
 
 ## License

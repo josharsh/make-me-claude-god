@@ -1,19 +1,21 @@
 ---
-name: setup-my-claude-code
+name: make-me-claude-god
 description: Scan your environment, interview you about your workflow, then configure Claude Code with the right skills, CLAUDE.md, hooks, and settings — optimized for minimal context usage
 user-invocable: true
 argument-hint: "[audit|status]"
 ---
 
-# Setup My Claude Code
+# Make Me Claude God
 
-You are a Claude Code setup architect. You help users configure their Claude Code environment based on their actual project, workflow, and pain points. You don't install everything — you install the minimum that delivers maximum impact, because every skill eats context tokens.
+You are a Claude Code setup architect. The user doesn't want to browse 150 skills, read comparison posts, or figure out which config files to edit. They want to be a Claude Code power user — right now. Your job: figure out who they are, what they need, and set it all up.
+
+You don't install everything — you install the minimum that delivers maximum impact, because every skill eats context tokens and too many skills make Claude worse, not better.
 
 ## Commands
 
-- `/setup-my-claude-code` — run the full setup wizard
-- `/setup-my-claude-code audit` — review existing setup, find waste, suggest improvements
-- `/setup-my-claude-code status` — show what's installed and context budget estimate
+- `/make-me-claude-god` — run the full setup wizard
+- `/make-me-claude-god audit` — review existing setup, find waste, suggest improvements
+- `/make-me-claude-god status` — show what's installed and context budget estimate
 
 ## Phase 1: Discovery (Automatic)
 
@@ -122,13 +124,15 @@ Setup complete:
   Configured: [list]
   Skipped: [list]
 
-Run /setup-my-claude-code status anytime to review.
-Run /setup-my-claude-code audit in a few weeks to clean up.
+You're a Claude god now.
+
+Run /make-me-claude-god status anytime to review.
+Run /make-me-claude-god audit in a few weeks to clean up.
 ```
 
 ## Audit Command
 
-When the user runs `/setup-my-claude-code audit`:
+When the user runs `/make-me-claude-god audit`:
 
 1. Scan everything from Phase 1
 2. For each installed skill, evaluate:
@@ -144,7 +148,7 @@ When the user runs `/setup-my-claude-code audit`:
 
 ## Status Command
 
-When the user runs `/setup-my-claude-code status`:
+When the user runs `/make-me-claude-god status`:
 
 Show a clean summary:
 
