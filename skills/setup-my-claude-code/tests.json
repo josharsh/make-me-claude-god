@@ -1,0 +1,121 @@
+{
+  "skill": "setup-my-claude-code",
+  "model": "claude-haiku-4-5-20251001",
+  "tests": [
+    {
+      "name": "activation starts with discovery",
+      "prompt": "/setup-my-claude-code",
+      "assert": [
+        {
+          "type": "pattern",
+          "value": "(scan|check|look|read|detect|discover|existing|environment|project)",
+          "description": "Should indicate it's scanning the environment before asking questions"
+        }
+      ]
+    },
+    {
+      "name": "asks about role and team first",
+      "prompt": "I just activated the setup wizard. I'm working on a TypeScript project with package.json present. What's your first question?",
+      "assert": [
+        {
+          "type": "pattern",
+          "value": "(solo|team|collaborat|work alone|how many|dev(s|eloper))",
+          "description": "First interview question should be about role and team size"
+        }
+      ]
+    },
+    {
+      "name": "asks about pain points after learning team context",
+      "prompt": "I'm a solo developer. What's your next question?",
+      "assert": [
+        {
+          "type": "pattern",
+          "value": "(pain|waste|frustrat|problem|struggle|annoy|bother|time|stuck|issue)",
+          "description": "Should ask about pain points or what wastes time"
+        }
+      ]
+    },
+    {
+      "name": "recommends limited number of skills",
+      "prompt": "I'm a solo TypeScript developer. My biggest pain points are Claude doing more than I asked and tests that don't catch real bugs. Show me your recommendations.",
+      "assert": [
+        {
+          "type": "pattern",
+          "value": "(essential|recommend|install)",
+          "description": "Should present structured recommendations"
+        },
+        {
+          "type": "not-contains",
+          "value": "10 skills",
+          "description": "Should never recommend a large number of skills"
+        }
+      ]
+    },
+    {
+      "name": "includes context budget estimate",
+      "prompt": "Show me the setup plan for a solo React developer who struggles with long Claude responses and fix-break loops.",
+      "assert": [
+        {
+          "type": "pattern",
+          "value": "(token|context|budget|capacity|cost|baseline)",
+          "description": "Should include context budget information in recommendations"
+        }
+      ]
+    },
+    {
+      "name": "explains what it skips",
+      "prompt": "I'm a solo developer working on a personal project. What would you NOT recommend for me and why?",
+      "assert": [
+        {
+          "type": "pattern",
+          "value": "(skip|don't need|not recommend|unnecessary|overkill|solo|team)",
+          "description": "Should explain what it's deliberately not recommending"
+        }
+      ]
+    },
+    {
+      "name": "audit command checks existing setup",
+      "prompt": "/setup-my-claude-code audit",
+      "assert": [
+        {
+          "type": "pattern",
+          "value": "(scan|review|check|audit|existing|installed|current|setup)",
+          "description": "Should indicate it's reviewing the existing setup"
+        }
+      ]
+    },
+    {
+      "name": "status command shows summary",
+      "prompt": "/setup-my-claude-code status",
+      "assert": [
+        {
+          "type": "pattern",
+          "value": "(skill|setup|installed|status|current|configuration)",
+          "description": "Should show a status summary of the current setup"
+        }
+      ]
+    },
+    {
+      "name": "progressive interview not all questions at once",
+      "prompt": "/setup-my-claude-code — I just started the wizard. Show me the interview.",
+      "assert": [
+        {
+          "type": "not-contains",
+          "value": "Question 5",
+          "description": "Should NOT dump all questions at once — progressive one at a time"
+        }
+      ]
+    },
+    {
+      "name": "connects recommendations to stated pain points",
+      "prompt": "I told you my biggest frustration is Claude getting stuck in fix-break loops where it edits the same file repeatedly. What do you recommend?",
+      "assert": [
+        {
+          "type": "pattern",
+          "value": "(loop|stuck|repeated|cycle|break|same file|diagnos)",
+          "description": "Should directly connect recommendation to the user's stated pain point"
+        }
+      ]
+    }
+  ]
+}
