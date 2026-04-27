@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "setup-my-claude-code",
+  "owner": {
+    "name": "Harsh Joshi",
+    "url": "https://github.com/josharsh"
+  },
+  "metadata": {
+    "description": "Interactive setup wizard that configures your Claude Code environment based on your stack, workflow, and pain points.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "setup-my-claude-code",
+      "description": "Scan your environment, interview you about your workflow, then configure Claude Code with the right skills, CLAUDE.md, hooks, and settings — optimized for minimal context usage.",
+      "source": "./",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "setup-wizard",
+        "configuration",
+        "onboarding",
+        "context-optimization",
+        "skills-management",
+        "developer-experience"
+      ],
+      "skills": [
+        "./skills/setup-my-claude-code"
+      ]
+    }
+  ]
+}
