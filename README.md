@@ -4,8 +4,18 @@ A Claude Code skill that turns you into a Claude Code power user without reading
 
 ## Install
 
+In Claude Code, run:
+
 ```
-/plugin marketplace add https://github.com/josharsh/make-me-claude-god
+/plugin marketplace add josharsh/make-me-claude-god
+```
+
+Or manually:
+
+```bash
+mkdir -p ~/.claude/skills/make-me-claude-god
+curl -sL https://raw.githubusercontent.com/josharsh/make-me-claude-god/main/skills/make-me-claude-god/SKILL.md \
+  -o ~/.claude/skills/make-me-claude-god/SKILL.md
 ```
 
 **Manual:** Copy `skills/make-me-claude-god/SKILL.md` to `~/.claude/skills/make-me-claude-god/`.
